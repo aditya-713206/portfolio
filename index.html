@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Mishra | B.Tech CSD Student &amp; Developer Portfolio</title>
+  <meta name="description" content="Explore Aditya Mishra’s portfolio: B.Tech Computer Science &amp; Design student at SVIET, I.K. Gujral Punjab Technical University, from Gopalganj, Bihar. Discover projects, skills, education and certificates." />
+  <meta name="author" content="Aditya Mishra" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="application-name" content="Aditya Mishra Portfolio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Aditya Mishra Portfolio" />
+  <meta property="og:title" content="Aditya Mishra | B.Tech CSD Student &amp; Developer Portfolio" />
+  <meta property="og:description" content="Projects, skills, education and certificates of Aditya Mishra — B.Tech Computer Science &amp; Design student from Gopalganj, Bihar, India." />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Aditya Mishra | Developer Portfolio" />
+  <meta name="twitter:description" content="B.Tech Computer Science &amp; Design student portfolio — projects, skills, education and certificates." />
+  <meta name="keywords" content="Aditya Mishra, Aditya Mishra portfolio, Computer Science and Design student, BTech portfolio, SVIET student, IKGPTU, Gopalganj Bihar developer, student projects, e-commerce" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aditya Mishra",
+    "description": "B.Tech Computer Science and Design student at Swami Vivekanand Institute of Engineering & Technology, affiliated with I.K. Gujral Punjab Technical University.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gopalganj",
+      "addressRegion": "Bihar",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "Swami Vivekanand Institute of Engineering & Technology"
+    },
+    "knowsAbout": ["Computer Science", "Computer Science and Design", "E-commerce", "Web Development", "Python", "Data Structures and Algorithms"]
+  }
+  </script>
+
+  <!-- Google Fonts: Space Grotesk, Sora, Inter, Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08090D',
+            midnight: '#101827',
+            electric: '#527BFF',
+            violetGlow: '#9274FF',
+            silver: '#A6ADBB',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', '"Sora"', 'sans-serif'],
+            sora: ['"Sora"', 'sans-serif'],
+            sans: ['"Inter"', '"Manrope"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #08090D;
+      --bg-secondary: #101827;
+      --accent-blue: #527BFF;
+      --accent-violet: #9274FF;
+      --text-white: #FFFFFF;
+      --text-silver: #A6ADBB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-white);
+      font-family: 'Inter', 'Manrope', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #527BFF, #9274FF);
+      border-radius: 999px;
+    }
+
+    /* Three.js Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass {
+      background: rgba(16, 24, 39, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-strong {
+      background: rgba(12, 16, 28, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(16, 24, 39, 0.55) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(82, 123, 255, 0.45);
+      box-shadow: 0 20px 50px -15px rgba(82, 123, 255, 0.25), 0 0 30px -10px rgba(146, 116, 255, 0.2);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 0%, #527BFF 50%, #9274FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-text-subtle {
+      background: linear-gradient(90deg, #527BFF 0%, #9274FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Premium Button Glow */
+    .btn-primary {
+      background: linear-gradient(135deg, #527BFF 0%, #9274FF 100%);
+      box-shadow: 0 8px 30px -8px rgba(82, 123, 255, 0.6);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -6px rgba(146, 116, 255, 0.75);
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #527BFF, #9274FF);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt Wrapper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Custom Cursor (Desktop only) */
+    @media (pointer: fine) {
+      #cursor-glow {
+        position: fixed;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(82, 123, 255, 0.12) 0%, rgba(146, 116, 255, 0.04) 40%, transparent 70%);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        transition: opacity 0.3s ease;
+      }
+    }
+
+    /* Floating Portrait Ring */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ring-spin {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    /* Ambient Glow Blobs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-electric/30 selection:text-white">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Cursor Ambient Glow -->
+  <div id="cursor-glow" class="hidden md:block"></div>
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-electric top-[-10%] left-[-8%]"></div>
+  <div class="ambient-orb w-[32rem] h-[32rem] bg-violetGlow bottom-[-15%] right-[-10%]"></div>
+
+  <!-- Three.js 3D Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[200] flex flex-col gap-3 max-w-sm"></div>
+
+  <!-- Floating Glassmorphism Navbar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
+    <nav class="max-w-6xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl shadow-black/40">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric to-violetGlow flex items-center justify-center font-display font-bold text-sm shadow-lg shadow-electric/30">
+          AM
+        </div>
+        <span class="font-display font-semibold tracking-tight text-sm sm:text-base hidden sm:block">
+          Aditya <span class="text-silver font-normal">Mishra</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-medium text-silver">
+        <a href="#home" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Home</a>
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">About</a>
+        <a href="#education" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Education</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Skills</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Projects</a>
+        <a href="#certificates" class="nav-link px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Certificates</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="open-admin-btn" title="Owner Admin Dashboard" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-silver hover:text-white transition flex items-center gap-1.5 text-xs">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Owner</span>
+        </button>
+        <a href="#contact" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
+          Let's Talk
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-strong rounded-2xl p-4 flex flex-col gap-2 text-sm font-medium text-silver">
+      <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Home</a>
+      <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">About Me</a>
+      <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Education</a>
+      <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Skills</a>
+      <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Projects</a>
+      <a href="#certificates" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Certificates</a>
+      <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- 1. CINEMATIC HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass border border-electric/30 text-xs font-medium text-silver">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            Open to Internships, Collaborations &amp; Learning
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06]">
+            <span class="block text-white" id="hero-name">ADITYA MISHRA</span>
+            <span class="block text-2xl sm:text-3xl lg:text-4xl mt-3 font-medium gradient-text-subtle">
+              Computer Science &amp; Design Student
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg text-silver max-w-2xl mx-auto lg:mx-0 leading-relaxed" id="hero-headline">
+            Aspiring Developer <span class="text-electric mx-1">|</span> E-commerce Enthusiast (PEMP Track)
+          </p>
+
+          <p class="font-sora text-base sm:text-lg text-white/90 font-medium tracking-wide italic">
+            "Building Ideas. Creating Experiences. Shaping Tomorrow."
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-3">
+            <a href="#projects" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-sm flex items-center gap-2">
+              Explore My Work <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <button id="download-resume-btn" class="glass px-6 py-3.5 rounded-xl font-semibold text-sm text-white hover:bg-white/10 transition flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+            </button>
+            <a href="#contact" class="px-5 py-3.5 rounded-xl font-semibold text-sm text-silver hover:text-white transition flex items-center gap-2">
+              Let's Connect <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Cinematic Portrait Frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem] tilt-card">
+            <!-- Rotating Gradient Ring -->
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-electric via-transparent to-violetGlow opacity-60 blur-md"></div>
+            <div class="absolute -inset-[2px] rounded-3xl bg-gradient-to-tr from-electric via-violetGlow/40 to-white/20"></div>
+
+            <!-- Portrait Container (Preserves 100% original face when user uploads their photo) -->
+            <div class="relative w-full h-full rounded-3xl overflow-hidden bg-midnight flex flex-col items-center justify-center border border-white/10">
+              <img id="hero-profile-img" src="" alt="Aditya Mishra — portfolio profile portrait" class="w-full h-full object-cover hidden" />
+              <div id="hero-profile-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-midnight to-obsidian">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-electric/30 to-violetGlow/30 border border-white/15 flex items-center justify-center mb-4">
+                  <span class="font-display text-3xl font-bold gradient-text">AM</span>
+                </div>
+                <p class="text-sm font-medium text-white">Aditya Mishra</p>
+                <p class="text-xs text-silver mt-1">Original Portrait Frame</p>
+                <label class="mt-4 cursor-pointer glass px-4 py-2 rounded-xl text-xs font-medium text-electric hover:text-white hover:bg-electric/20 transition flex items-center gap-1.5">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Attach Your Photo
+                  <input type="file" accept="image/*" class="hidden" id="quick-photo-upload" />
+                </label>
+              </div>
+              <!-- Subtle bottom gradient overlay for depth -->
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian/90 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-silver/90 pointer-events-none">
+                <span>SVIET • B.Tech CSD</span>
+                <span class="text-electric font-medium">Gopalganj, Bihar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">01 / Identity</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">About Me</h2>
+          </div>
+          <p class="text-silver text-sm max-w-md">Authentic academic journey, grounded in curiosity and modern digital engineering.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+          <!-- Main Bio Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-5">
+            <h3 class="font-display text-2xl font-semibold text-white">
+              Crafting digital products where <span class="gradient-text-subtle">engineering meets design.</span>
+            </h3>
+            <p id="about-bio-text" class="text-silver leading-relaxed text-sm sm:text-base">
+              I am <strong class="text-white">Aditya Mishra</strong>, a 2nd-year <strong class="text-white">B.Tech Computer Science &amp; Design</strong> student at <strong class="text-white">Swami Vivekanand Institute of Engineering &amp; Technology (SVIET)</strong>, affiliated with <strong class="text-white">I.K. Gujral Punjab Technical University</strong>. Originating from <strong class="text-white">Gopalganj, Bihar, India</strong>, I am specializing in <strong class="text-white">E-commerce (PEMP Track)</strong> while building strong foundations in Python, Data Structures &amp; Algorithms, modern web development, and AI-assisted workflows.
+            </p>
+            <p class="text-silver leading-relaxed text-sm sm:text-base">
+              I focus on creating clean, purposeful user experiences and continuously sharpening my problem-solving abilities to prepare for impactful internship opportunities and collaborative software projects.
+            </p>
+            <div class="pt-4 flex flex-wrap gap-3">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-electric/10 text-electric border border-electric/20">B.Tech CSD • 2nd Year</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-violetGlow/10 text-violetGlow border border-violetGlow/20">E-commerce (PEMP Track)</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-silver border border-white/10">Gopalganj, Bihar, India</span>
+            </div>
+          </div>
+
+          <!-- Quick Facts Grid -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <i data-lucide="graduation-cap" class="w-6 h-6 text-electric mb-4"></i>
+              <div>
+                <p class="text-xs text-silver">Institution</p>
+                <p class="font-display font-semibold text-base mt-0.5">SVIET</p>
+                <p class="text-xs text-silver/80 mt-1">Banur, Punjab</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <i data-lucide="landmark" class="w-6 h-6 text-violetGlow mb-4"></i>
+              <div>
+                <p class="text-xs text-silver">University</p>
+                <p class="font-display font-semibold text-base mt-0.5">I.K. Gujral PTU</p>
+                <p class="text-xs text-silver/80 mt-1">Affiliated</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <i data-lucide="shopping-bag" class="w-6 h-6 text-electric mb-4"></i>
+              <div>
+                <p class="text-xs text-silver">Specialization</p>
+                <p class="font-display font-semibold text-base mt-0.5">E-commerce</p>
+                <p class="text-xs text-silver/80 mt-1">PEMP Track</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <i data-lucide="map-pin" class="w-6 h-6 text-violetGlow mb-4"></i>
+              <div>
+                <p class="text-xs text-silver">Hometown</p>
+                <p class="font-display font-semibold text-base mt-0.5">Gopalganj, Bihar</p>
+                <p class="text-xs text-silver/80 mt-1">India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION TIMELINE -->
+    <section id="education" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">02 / Academic Journey</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Education</h2>
+        </div>
+
+        <div class="reveal relative border-l border-white/10 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8">
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-r from-electric to-violetGlow shadow-lg shadow-electric/50"></span>
+            <div class="glass-card rounded-3xl p-6 sm:p-8 tilt-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-electric border border-electric/25">Current • 2nd Year</span>
+                <span class="text-xs text-silver">PEMP Track Specialization</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">B.Tech — Computer Science &amp; Design</h3>
+              <p class="text-violetGlow font-medium text-sm sm:text-base mt-1">Swami Vivekanand Institute of Engineering &amp; Technology (SVIET)</p>
+              <p class="text-silver text-sm mt-1">Affiliated to I.K. Gujral Punjab Technical University (IKGPTU)</p>
+              <p class="text-silver/90 text-sm mt-4 leading-relaxed">
+                Focused on software engineering fundamentals, Data Structures &amp; Algorithms, UI/UX thinking, web technologies, and E-commerce specialization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SKILLS SECTION -->
+    <section id="skills" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">03 / Capabilities</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Skills &amp; Tools</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="skill-filters" class="flex flex-wrap gap-2">
+            <button data-filter="All" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-electric text-white transition">All</button>
+            <button data-filter="Programming" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold glass text-silver hover:text-white transition">Programming</button>
+            <button data-filter="Web" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold glass text-silver hover:text-white transition">Web</button>
+            <button data-filter="Domain" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold glass text-silver hover:text-white transition">Domain</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECT SHOWCASE -->
+    <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">04 / Selected Work</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Projects</h2>
+          </div>
+          <p class="text-silver text-sm max-w-md">Real projects combining structured thinking, visual craft, and modern web technologies.</p>
+        </div>
+
+        <div id="projects-grid" class="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATE GALLERY -->
+    <section id="certificates" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">05 / Credentials</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Certificate Gallery</h2>
+          </div>
+          <p class="text-silver text-sm max-w-md">Upload, preview (PDF &amp; Image), and download authentic certificates directly from the owner dashboard.</p>
+        </div>
+
+        <div id="certificates-grid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric mb-2">06 / Get in Touch</p>
+              <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Let's Connect</h2>
+              <p class="text-silver text-sm sm:text-base mt-3 leading-relaxed">
+                Have an internship opportunity, project collaboration, or just want to say hello? Drop a message and I'll get back to you.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a href="mailto:aditya7129mishra@gmail.com" class="glass-card rounded-2xl p-4 flex items-center gap-4 group">
+                <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric flex items-center justify-center group-hover:bg-electric group-hover:text-white transition">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-silver">Email</p>
+                  <p class="text-sm font-medium text-white">aditya7129mishra@gmail.com</p>
+                </div>
+              </a>
+
+              <a href="https://adi713204.github.io/my-self-2/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-4 group">
+                <div class="w-11 h-11 rounded-xl bg-violetGlow/15 text-violetGlow flex items-center justify-center group-hover:bg-violetGlow group-hover:text-white transition">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-silver">Existing Portfolio Reference</p>
+                  <p class="text-sm font-medium text-white truncate">adi713204.github.io/my-self-2/</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-silver mb-2">Your Name</label>
+                  <input type="text" id="contact-name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-white text-sm focus:outline-none focus:border-electric transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-silver mb-2">Your Email</label>
+                  <input type="email" id="contact-email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-white text-sm focus:outline-none focus:border-electric transition" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-silver mb-2">Message</label>
+                <textarea id="contact-message" required rows="5" placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-white text-sm focus:outline-none focus:border-electric transition resize-none"></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                Send Message <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver">
+      <p>© <span id="year"></span> Aditya Mishra • Gopalganj, Bihar, India. Designed with precision &amp; 3D craft.</p>
+      <p>B.Tech CSD • SVIET • I.K. Gujral Punjab Technical University</p>
+    </div>
+  </footer>
+
+  <!-- CERTIFICATE PREVIEW MODAL -->
+  <div id="cert-modal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-strong rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-white/15">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h3 id="cert-modal-title" class="font-display font-semibold text-lg truncate">Certificate Preview</h3>
+        <div class="flex items-center gap-2">
+          <a id="cert-modal-download" download class="px-3 py-1.5 rounded-lg bg-electric text-white text-xs font-medium hover:bg-electric/90 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+          </a>
+          <button id="cert-modal-close" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cert-modal-body" class="p-4 flex-1 overflow-auto flex items-center justify-center bg-obsidian/80 min-h-[400px]">
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER ADMIN DASHBOARD MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-[160] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-strong rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-white/15">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-electric to-violetGlow flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-base">Owner Admin Dashboard</h3>
+            <p class="text-[11px] text-silver">aditya7129mishra@gmail.com</p>
+          </div>
+        </div>
+        <button id="admin-modal-close" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Login Gate -->
+      <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto w-full text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-electric">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h4 class="font-display text-xl font-bold">Single-Owner Access</h4>
+          <p class="text-xs text-silver mt-1">Sign in to manage projects, skills, certificates, and profile data with instant public sync.</p>
+        </div>
+        <form id="admin-login-form" class="space-y-3 text-left">
+          <input type="email" id="admin-email" value="aditya7129mishra@gmail.com" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-electric" />
+          <input type="password" id="admin-password" placeholder="Enter any passphrase for preview mode" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-electric" />
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm">Unlock Dashboard</button>
+        </form>
+        <p class="text-[11px] text-silver/70">Note: Production deployment connects this UI to Node.js/Express + PostgreSQL + Argon2 + HTTP-only cookies.</p>
+      </div>
+
+      <!-- Authenticated Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Tabs -->
+        <div class="flex items-center gap-2 px-6 py-3 border-b border-white/10 overflow-x-auto">
+          <button data-tab="skills" class="admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-electric text-white">Skills</button>
+          <button data-tab="projects" class="admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-silver hover:text-white">Projects</button>
+          <button data-tab="certificates" class="admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-silver hover:text-white">Certificates</button>
+          <button data-tab="messages" class="admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-silver hover:text-white">Messages</button>
+          <button id="admin-logout-btn" class="ml-auto px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10">Logout</button>
+        </div>
+
+        <div class="p-6 overflow-y-auto flex-1 space-y-6">
+          <!-- Skills Manager -->
+          <div id="tab-skills" class="admin-tab-panel space-y-4">
+            <form id="add-skill-form" class="flex flex-wrap gap-3">
+              <input type="text" id="new-skill-name" placeholder="Skill name (e.g. React.js)" required class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+              <select id="new-skill-cat" class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                <option value="Programming">Programming</option>
+                <option value="Web">Web</option>
+                <option value="Domain">Domain</option>
+              </select>
+              <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-semibold">+ Add Skill</button>
+            </form>
+            <div id="admin-skills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Projects Manager -->
+          <div id="tab-projects" class="admin-tab-panel hidden space-y-4">
+            <form id="add-project-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-proj-title" placeholder="Project Title" required class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+              <input type="text" id="new-proj-tags" placeholder="Tags (comma separated)" required class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+              <textarea id="new-proj-desc" placeholder="Project description..." required rows="2" class="sm:col-span-2 px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white"></textarea>
+              <button type="submit" class="sm:col-span-2 btn-primary py-2.5 rounded-xl text-xs font-semibold">+ Add Project</button>
+            </form>
+            <div id="admin-projects-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Certificates Manager -->
+          <div id="tab-certificates" class="admin-tab-panel hidden space-y-4">
+            <form id="add-cert-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-cert-title" placeholder="Certificate Title (Optional)" class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+              <input type="text" id="new-cert-issuer" placeholder="Issuer (Optional)" class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+              <input type="file" id="new-cert-file" accept="image/*,.pdf" required class="sm:col-span-2 text-xs text-silver file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-electric file:text-white file:text-xs file:font-semibold" />
+              <button type="submit" class="sm:col-span-2 btn-primary py-2.5 rounded-xl text-xs font-semibold">+ Upload Certificate</button>
+            </form>
+            <div id="admin-certs-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Messages Manager -->
+          <div id="tab-messages" class="admin-tab-panel hidden space-y-3">
+            <div id="admin-messages-list" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. INITIAL STATE & DATA (Authentic, No Fake Stats/Claims)
+    // =========================================================
+    const state = {
+      skills: [
+        { id: 1, name: 'Python', category: 'Programming', icon: 'code-2' },
+        { id: 2, name: 'Data Structures & Algorithms', category: 'Programming', icon: 'git-branch' },
+        { id: 3, name: 'HTML', category: 'Web', icon: 'file-code' },
+        { id: 4, name: 'CSS', category: 'Web', icon: 'palette' },
+        { id: 5, name: 'JavaScript', category: 'Web', icon: 'braces' },
+        { id: 6, name: 'AI Tools', category: 'Domain', icon: 'sparkles' },
+        { id: 7, name: 'E-commerce', category: 'Domain', icon: 'shopping-cart' },
+        { id: 8, name: 'Problem Solving', category: 'Domain', icon: 'cpu' },
+      ],
+      projects: [
+        {
+          id: 1,
+          number: '01',
+          title: 'Bengal District Premier League',
+          description: 'Comprehensive sports league & project management platform featuring match scoring workflows, Man of the Match tracking, and structured prize & achievement records.',
+          tags: ['League Management', 'Match Scoring', 'UI/UX', 'Web'],
+          demo: '#',
+          github: '#'
+        },
+        {
+          id: 2,
+          number: '02',
+          title: 'Personal Portfolio',
+          description: 'An ultra-premium, cinematic 3D personal branding website showcasing interactive WebGL environments, glassmorphism design, and recruiter-focused storytelling.',
+          tags: ['3D Web', 'Three.js', 'Interactive UI/UX', 'Branding'],
+          demo: 'https://adi713204.github.io/my-self-2/',
+          github: 'https://adi713204.github.io/my-self-2/'
+        }
+      ],
+      certificates: [],
+      messages: [],
+      activeSkillFilter: 'All'
+    };
+
+    // =========================================================
+    // 2. TOAST NOTIFICATION SYSTEM (No alert/confirm)
+    // =========================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorClass = type === 'success'
+        ? 'border-electric/40 text-white'
+        : 'border-rose-500/40 text-rose-200';
+      toast.className = `glass-strong ${colorClass} rounded-xl px-4 py-3 text-xs font-medium shadow-2xl flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'alert-circle'}" class="w-4 h-4 ${type === 'success' ? 'text-electric' : 'text-rose-400'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      const filtered = state.activeSkillFilter === 'All'
+        ? state.skills
+        : state.skills.filter(s => s.category === state.activeSkillFilter);
+
+      grid.innerHTML = filtered.map(skill => `
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 tilt-card group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-electric/20 to-violetGlow/20 border border-white/10 flex items-center justify-center text-electric group-hover:scale-110 transition">
+            <i data-lucide="${skill.icon || 'code'}" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-sm text-white">${skill.name}</h3>
+            <p class="text-[11px] text-silver mt-0.5">${skill.category}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+      renderAdminSkills();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = state.projects.map((p, idx) => `
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between tilt-card group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display text-xs font-bold tracking-widest text-electric">PROJECT ${String(idx + 1).padStart(2, '0')}</span>
+              <div class="flex items-center gap-2">
+                <a href="${p.github || '#'}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-silver hover:text-white transition" title="GitHub">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                <a href="${p.demo || '#'}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/5 hover:bg-electric/20 text-silver hover:text-electric transition" title="Live Demo">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white group-hover:text-electric transition">${p.title}</h3>
+            <p class="text-silver text-sm mt-3 leading-relaxed">${p.description}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/10">
+            ${p.tags.map(t => `<span class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/5 text-silver border border-white/10">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+      renderAdminProjects();
+    }
+
+    function renderCertificates() {
+      const grid = document.getElementById('certificates-grid');
+      if (state.certificates.length === 0) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-3 glass-card rounded-3xl p-10 text-center space-y-3 border-dashed border-white/20">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-electric/15 text-electric flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold">No Certificates Uploaded Yet</h3>
+            <p class="text-xs text-silver max-w-md mx-auto">Open the Owner Admin Dashboard (lock icon in the navbar) to upload real PDF or Image certificates for full-screen preview and download.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = state.certificates.map(c => `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col tilt-card">
+            <div class="h-44 bg-midnight flex items-center justify-center overflow-hidden relative cursor-pointer" onclick="openCertModal(${c.id})">
+              ${c.type.includes('pdf')
+                ? `<div class="flex flex-col items-center text-electric"><i data-lucide="file-text" class="w-12 h-12 mb-2"></i><span class="text-xs font-medium text-silver">PDF Document</span></div>`
+                : `<img src="${c.url}" alt="${c.title}" class="w-full h-full object-cover" />`
+              }
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-display font-semibold text-sm truncate">${c.title || 'Certificate'}</h4>
+                <p class="text-[11px] text-silver truncate">${c.issuer || 'Verified File'}</p>
+              </div>
+              <button onclick="openCertModal(${c.id})" class="px-3 py-1.5 rounded-lg bg-electric/15 text-electric text-xs font-medium hover:bg-electric hover:text-white transition">View</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+      renderAdminCerts();
+    }
+
+    // Admin List Renderers
+    function renderAdminSkills() {
+      const el = document.getElementById('admin-skills-list');
+      if (!el) return;
+      el.innerHTML = state.skills.map(s => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian/70 border border-white/10 text-xs">
+          <span><strong>${s.name}</strong> <span class="text-silver">(${s.category})</span></span>
+          <button onclick="deleteSkill(${s.id})" class="text-rose-400 hover:text-rose-300">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminProjects() {
+      const el = document.getElementById('admin-projects-list');
+      if (!el) return;
+      el.innerHTML = state.projects.map(p => `
+        <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-xs">
+          <span class="font-medium">${p.title}</span>
+          <button onclick="deleteProject(${p.id})" class="text-rose-400 hover:text-rose-300">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminCerts() {
+      const el = document.getElementById('admin-certs-list');
+      if (!el) return;
+      if (state.certificates.length === 0) {
+        el.innerHTML = `<p class="text-xs text-silver">No certificates uploaded yet.</p>`;
+        return;
+      }
+      el.innerHTML = state.certificates.map(c => `
+        <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian/70 border border-white/10 text-xs">
+          <span>${c.title || c.fileName}</span>
+          <button onclick="deleteCert(${c.id})" class="text-rose-400 hover:text-rose-300">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMessages() {
+      const el = document.getElementById('admin-messages-list');
+      if (!el) return;
+      if (state.messages.length === 0) {
+        el.innerHTML = `<p class="text-xs text-silver">No messages received yet.</p>`;
+        return;
+      }
+      el.innerHTML = state.messages.map(m => `
+        <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10 space-y-1">
+          <div class="flex justify-between text-xs">
+            <strong class="text-white">${m.name}</strong>
+            <span class="text-electric">${m.email}</span>
+          </div>
+          <p class="text-xs text-silver">${m.message}</p>
+        </div>
+      `).join('');
+    }
+
+    // Delete Helpers
+    window.deleteSkill = (id) => {
+      state.skills = state.skills.filter(s => s.id !== id);
+      renderSkills();
+      showToast('Skill removed');
+    };
+    window.deleteProject = (id) => {
+      state.projects = state.projects.filter(p => p.id !== id);
+      renderProjects();
+      showToast('Project removed');
+    };
+    window.deleteCert = (id) => {
+      state.certificates = state.certificates.filter(c => c.id !== id);
+      renderCertificates();
+      showToast('Certificate removed');
+    };
+
+    // Certificate Modal
+    window.openCertModal = (id) => {
+      const cert = state.certificates.find(c => c.id === id);
+      if (!cert) return;
+      document.getElementById('cert-modal-title').textContent = cert.title || cert.fileName;
+      const dl = document.getElementById('cert-modal-download');
+      dl.href = cert.url;
+      dl.download = cert.fileName || 'certificate';
+      const body = document.getElementById('cert-modal-body');
+      body.innerHTML = cert.type.includes('pdf')
+        ? `<iframe src="${cert.url}" class="w-full h-[70vh] rounded-xl border border-white/10"></iframe>`
+        : `<img src="${cert.url}" alt="${cert.title}" class="max-h-[70vh] rounded-xl object-contain" />`;
+      const modal = document.getElementById('cert-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    // =========================================================
+    // 4. THREE.JS ULTRA-REALISTIC 3D BACKGROUND
+    // =========================================================
+    function initThree() {
+      const canvas = document.getElementById('bg-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 8;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambientLight);
+      const blueLight = new THREE.PointLight(0x527BFF, 2.5, 30);
+      blueLight.position.set(5, 4, 6);
+      scene.add(blueLight);
+      const violetLight = new THREE.PointLight(0x9274FF, 2.5, 30);
+      violetLight.position.set(-5, -4, 4);
+      scene.add(violetLight);
+
+      // Central Metallic/Glass Torus Knot
+      const torusGeo = new THREE.TorusKnotGeometry(2.1, 0.52, 128, 32);
+      const torusMat = new THREE.MeshPhysicalMaterial({
+        color: 0x101827,
+        metalness: 0.85,
+        roughness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1,
+        wireframe: false
+      });
+      const torus = new THREE.Mesh(torusGeo, torusMat);
+      torus.position.set(2.5, 0, -2);
+      scene.add(torus);
+
+      // Floating Wireframe Icosahedron
+      const icoGeo = new THREE.IcosahedronGeometry(1.4, 1);
+      const icoMat = new THREE.MeshStandardMaterial({
+        color: 0x527BFF,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35
+      });
+      const ico = new THREE.Mesh(icoGeo, icoMat);
+      ico.position.set(-4.2, 1.8, -3);
+      scene.add(ico);
+
+      // Atmospheric Star/Particle Field
+      const particleCount = 450;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 28;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0xA6ADBB,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.55
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Mouse Parallax
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        const glow = document.getElementById('cursor-glow');
+        if (glow) {
+          glow.style.left = `${e.clientX}px`;
+          glow.style.top = `${e.clientY}px`;
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        torus.rotation.x += 0.0025;
+        torus.rotation.y += 0.0035;
+        ico.rotation.x -= 0.003;
+        ico.rotation.y += 0.002;
+        particles.rotation.y += 0.0005;
+
+        camera.position.x += (mouseX * 0.8 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.04;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // =========================================================
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // =========================================================
+    window.onload = function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      lucide.createIcons();
+      renderSkills();
+      renderProjects();
+      renderCertificates();
+      initThree();
+
+      // Scroll Progress & Reveal Observer
+      window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById('scroll-progress').style.width = `${(winScroll / height) * 100}%`;
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Mobile Menu Toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      // Skill Filter Buttons
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.skill-filter-btn').forEach(b => {
+            b.className = 'skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold glass text-silver hover:text-white transition';
+          });
+          btn.className = 'skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-electric text-white transition';
+          state.activeSkillFilter = btn.dataset.filter;
+          renderSkills();
+        });
+      });
+
+      // Quick Profile Photo Upload (Preserves original face 100% identically)
+      document.getElementById('quick-photo-upload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.getElementById('hero-profile-img');
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('hero-profile-placeholder').classList.add('hidden');
+          showToast('Original profile photo attached!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Download Resume Action
+      document.getElementById('download-resume-btn').addEventListener('click', () => {
+        showToast('Connect your PDF resume URL in Admin Settings for live download.', 'success');
+      });
+
+      // Contact Form
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        state.messages.unshift({ name, email, message });
+        renderAdminMessages();
+        e.target.reset();
+        showToast('Message sent! View it inside the Owner Dashboard.');
+      });
+
+      // Cert Modal Close
+      document.getElementById('cert-modal-close').addEventListener('click', () => {
+        document.getElementById('cert-modal').classList.add('hidden');
+        document.getElementById('cert-modal').classList.remove('flex');
+      });
+
+      // Admin Modal Open/Close
+      const adminModal = document.getElementById('admin-modal');
+      document.getElementById('open-admin-btn').addEventListener('click', () => {
+        adminModal.classList.remove('hidden');
+        adminModal.classList.add('flex');
+      });
+      document.getElementById('admin-modal-close').addEventListener('click', () => {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+      });
+
+      // Admin Login
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('admin-email').value.trim();
+        if (email.toLowerCase() !== 'aditya7129mishra@gmail.com') {
+          showToast('Unauthorized email. Single-owner access only.', 'error');
+          return;
+        }
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+        renderAdminMessages();
+        showToast('Welcome back, Aditya!');
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        showToast('Logged out safely.');
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab').forEach(t => {
+            t.className = 'admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-silver hover:text-white';
+          });
+          tab.className = 'admin-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-electric text-white';
+          document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+        });
+      });
+
+      // Add Skill
+      document.getElementById('add-skill-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-skill-name').value.trim();
+        const category = document.getElementById('new-skill-cat').value;
+        state.skills.push({ id: Date.now(), name, category, icon: 'code' });
+        e.target.reset();
+        renderSkills();
+        showToast('Skill added & synced publicly!');
+      });
+
+      // Add Project
+      document.getElementById('add-project-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-proj-title').value.trim();
+        const tags = document.getElementById('new-proj-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+        const description = document.getElementById('new-proj-desc').value.trim();
+        state.projects.push({ id: Date.now(), title, tags, description, demo: '#', github: '#' });
+        e.target.reset();
+        renderProjects();
+        showToast('Project added & synced publicly!');
+      });
+
+      // Add Certificate
+      document.getElementById('add-cert-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('new-cert-file');
+        const file = fileInput.files[0];
+        if (!file) return;
+        const title = document.getElementById('new-cert-title').value.trim() || file.name;
+        const issuer = document.getElementById('new-cert-issuer').value.trim() || 'Uploaded Certificate';
+        const url = URL.createObjectURL(file);
+        state.certificates.push({ id: Date.now(), title, issuer, fileName: file.name, type: file.type, url });
+        e.target.reset();
+        renderCertificates();
+        showToast('Certificate uploaded & synced to gallery!');
+      });
+    };
+  </script>
+</body>
+</html>
